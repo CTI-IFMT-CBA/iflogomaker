@@ -1,0 +1,22 @@
+{
+  "itens": [
+    {
+      "instituto": "IFMT",
+      "campus": "Cuiabá - Cel. Octayde Jorge da Silva",
+      "layout": "horizontal",
+      "variacao": "nome-estrutura",
+      "altura": "25mm",
+      "esquema": "colorida",
+      "reserva": true
+    },
+    {
+      "instituto": "IFSC",
+      "layout": "vertical",
+      "variacao": "nome",
+      "altura": "20mm",
+      "esquema": "colorida-escura",
+      "fundo": "escuro",
+      "reserva": true
+    }
+  ]
+}

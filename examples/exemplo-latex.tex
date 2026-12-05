@@ -1,0 +1,54 @@
+% Exemplo de uso do pacote iflogomaker (repositório iflogomaker-latex).
+% Compile com pdflatex, xelatex ou lualatex.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{iflogomaker}
+\pagestyle{empty}
+\begin{document}
+
+\section*{Assinaturas oficiais}
+
+\iflogomaker[layout=horizontal, variacao=institucional]{20mm}
+
+\medskip
+\iflogomaker[layout=horizontal, variacao=nome, instituto={Mato Grosso}]{20mm}
+
+\medskip
+\iflogomaker[layout=horizontal, variacao=nome-estrutura,
+  instituto={Mato Grosso},
+  campus={Cuiabá - Cel. Octayde Jorge da Silva}]{18mm}
+
+\medskip
+\iflogomaker[layout=horizontal, variacao=completa]{16mm}
+
+\medskip
+\iflogomaker[layout=horizontal, variacao=completa-nome, instituto={Mato Grosso}]{16mm}
+
+\section*{Versões verticais}
+
+\iflogomaker[layout=vertical, variacao=institucional]{18mm}
+\hspace{1cm}
+\iflogomaker[layout=vertical, variacao=nome, instituto={Mato Grosso}]{18mm}
+\hspace{1cm}
+\iflogomaker[layout=vertical, variacao=nome-estrutura,
+  instituto={Mato Grosso},
+  campus={Cuiabá \\ Cel. Octayde \\ Jorge da Silva}]{16mm}
+
+\section*{Cores}
+
+\iflogomaker[esquema=colorida, variacao=nome, instituto={Mato Grosso}]{14mm}
+\hspace{8mm}
+\iflogomaker[esquema=cinza, variacao=nome, instituto={Mato Grosso}]{14mm}
+\hspace{8mm}
+\iflogomaker[esquema=mono-positiva, variacao=nome, instituto={Mato Grosso}]{14mm}
+
+\bigskip
+\colorbox{black}{\iflogomaker[esquema=mono-negativa, variacao=nome,
+  instituto={Mato Grosso}]{14mm}}
+\hspace{8mm}
+\colorbox{black}{\iflogomaker[esquema=colorida-escura, variacao=nome,
+  instituto={Mato Grosso}]{14mm}}
+
+\end{document}
