@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Se você usar este software, cite como abaixo."
+title: "iflogomaker: gerador paramétrico da marca Instituto Federal"
+abstract: >-
+  Gerador paramétrico da marca Instituto Federal (Manual de Aplicação da
+  Marca, 3. ed., 2015) com núcleo geométrico único em Python e saídas SVG,
+  PNG, JPG, PDF e TikZ/LaTeX, além de CLI e interface web.
+type: software
+authors:
+  - family-names: Pontes
+    given-names: Robert de Amorim
+    alias: geosmina
+    email: robert.pontes@ifmt.edu.br
+    orcid: "https://orcid.org/0009-0005-6606-7755"
+    website: "https://github.com/geosmina"
+license: MIT
+repository-code: "https://github.com/CTI-IFMT-CBA/iflogomaker"
+url: "https://github.com/CTI-IFMT-CBA/iflogomaker"
+version: 1.0.0
+date-released: 2026-12-05
+keywords:
+  - marca instituto federal
+  - instituto federal
+  - svg
+  - tikz
+  - latex
+  - design paramétrico

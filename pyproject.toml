@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflogomaker"
+version = "1.0.0"
+description = "Gerador paramétrico da marca Instituto Federal (Manual 2015): SVG, PNG, PDF, TikZ/LaTeX e web."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Robert de Amorim Pontes", email = "robert.pontes@ifmt.edu.br" }]
+keywords = ["instituto-federal", "marca", "logo", "svg", "tikz", "latex", "design-paramétrico"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Education",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Graphics :: Vectorization",
+]
+dependencies = [
+  "Pillow>=10.0",
+  "fonttools>=4.40",
+  "uharfbuzz>=0.37",
+  "typer>=0.12",
+  "reportlab>=4.0",
+]
+
+[project.optional-dependencies]
+web = ["streamlit>=1.30"]
+dev = ["pytest>=8.0", "ruff>=0.5", "build"]
+
+[project.scripts]
+iflogomaker = "iflogomaker.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/CTI-IFMT-CBA/iflogomaker"
+Documentation = "https://github.com/CTI-IFMT-CBA/iflogomaker#readme"
+"LaTeX package" = "https://github.com/CTI-IFMT-CBA/iflogomaker-latex"
+
+[tool.setuptools.packages.find]
+include = ["iflogomaker*"]
+
+[tool.setuptools.package-data]
+iflogomaker = [
+  "data/*.json",
+  "data/fonts/*.ttf",
+  "data/fonts/*.txt",
+  "data/latex/*.sty",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["latex: requer pdflatex/xelatex/lualatex instalado"]
+
+[tool.ruff]
+line-length = 96
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"iflogomaker/cli.py" = ["B008"]
+"tests/*" = ["B008"]

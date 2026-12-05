@@ -1,0 +1,30 @@
+{
+  "title": "iflogomaker: gerador paramétrico da marca Instituto Federal",
+  "description": "Gerador paramétrico da marca Instituto Federal (Manual de Aplicação da Marca, 3. ed., 2015): núcleo geométrico único em Python, saídas SVG, PNG, JPG, PDF e TikZ/LaTeX, CLI e aplicação web.",
+  "upload_type": "software",
+  "publication_date": "2026-12-05",
+  "version": "1.0.0",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Pontes, Robert de Amorim",
+      "affiliation": "Independente",
+      "orcid": "0009-0005-6606-7755"
+    }
+  ],
+  "keywords": [
+    "marca instituto federal",
+    "instituto federal",
+    "svg",
+    "tikz",
+    "latex",
+    "design paramétrico"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/CTI-IFMT-CBA/iflogomaker",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

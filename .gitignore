@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Saidas geradas
+saida/
+out/
+*.png
+*.jpg
+!docs/imagens/*.png
+
+# LaTeX (repo separado)
+iflogomaker-latex/
+iflogomaker-latex/examples/*.aux
+iflogomaker-latex/examples/*.log
+iflogomaker-latex/examples/*.pdf
+iflogomaker-latex/examples/pag-*.png
+iflogomaker-latex/examples/luapag-*.png
+iflogomaker-latex/examples/teste-basico.pdf
+
+# Referência local (não redistribuída; ver NOTICE.md)
+manual.pdf
+
+# macOS
+.DS_Store
+
+# Metadados locais
+.mnemon/
+
+# Credenciais locais
+.env
