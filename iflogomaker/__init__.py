@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 __version__ = "1.0.0"
-__author__ = "Contribuidores do iflogomaker"
+__author__ = "Robert de Amorim Pontes"
 
 from .config import Especificacao, Esquema, Fundo, Layout, Metricas, Variacao  # noqa: E402
 from .geometry import Desenho, construir  # noqa: E402

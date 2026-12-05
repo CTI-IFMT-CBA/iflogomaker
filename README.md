@@ -214,6 +214,20 @@ transparente, PNG com fundo branco, JPG, código TikZ e pacote ZIP).
 
 ![Interface web do iflogomaker](docs/imagens/app.png)
 
+### Streamlit Community Cloud
+
+Para publicar a interface:
+
+- Repositorio: CTI-IFMT-CBA/iflogomaker
+- Branch: main
+- **Main file path: streamlit_app.py** (ou iflogomaker/app.py)
+- Requirements: requirements.txt
+- Python: 3.10 ou superior (recomendado 3.12)
+
+Nao use iflogomaker/__init__.py como arquivo principal: ele e o inicializador
+do pacote e usa imports relativos. Tambem nao e necessario criar um
+__init__.py na raiz do repositorio.
+
 ---
 
 ## LaTeX
