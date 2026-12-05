@@ -218,14 +218,14 @@ transparente, PNG com fundo branco, JPG, código TikZ e pacote ZIP).
 
 Para publicar a interface:
 
-- Repositorio: CTI-IFMT-CBA/iflogomaker
+- Repositório: CTI-IFMT-CBA/iflogomaker
 - Branch: main
 - **Main file path: streamlit_app.py** (ou iflogomaker/app.py)
 - Requirements: requirements.txt
 - Python: 3.10 ou superior (recomendado 3.12)
 
-Nao use iflogomaker/__init__.py como arquivo principal: ele e o inicializador
-do pacote e usa imports relativos. Tambem nao e necessario criar um
+Não use iflogomaker/__init__.py como arquivo principal: ele é o inicializador
+do pacote e usa imports relativos. Também não é necessário criar um
 __init__.py na raiz do repositorio.
 
 ---
