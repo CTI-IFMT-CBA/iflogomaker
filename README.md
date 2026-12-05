@@ -337,14 +337,16 @@ tamanho exato calculado pelo núcleo Python.
 
 Se este projeto foi útil, cite a release correspondente:
 
-    @software{if_logo_maker,
+    @software{iflogomaker,
       author  = {Pontes, Robert de Amorim},
       title   = {iflogomaker: gerador paramétrico da marca Instituto Federal},
       year    = {2026},
       version = {1.0.0},
       url     = {https://github.com/CTI-IFMT-CBA/iflogomaker},
-      note    = {DOI: a definir no Zenodo}
+      doi     = {10.5281/zenodo.24867271}
     }
+
+DOI: [10.5281/zenodo.24867271](https://doi.org/10.5281/zenodo.24867271)
 
 ## Uso de IA generativa
 
