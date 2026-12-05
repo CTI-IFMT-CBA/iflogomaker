@@ -1,0 +1,598 @@
+%% iflogomaker.sty - Assinatura da marca Instituto Federal (Rede Federal)
+%% Copyright (C) 2026 Robert de Amorim Pontes
+%%
+%% This work may be distributed and/or modified under the conditions of
+%% the LaTeX Project Public License, either version 1.3c of this license
+%% or (at your option) any later version.
+%%
+%% Manual de referencia: Manual de Aplicacao da Marca Instituto Federal,
+%% 3. ed. (2015), instituido pela Portaria Setec/MEC n. 31/2015.
+%%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{iflogomaker}[2026/12/05 v1.0.0 Marca Instituto Federal]
+
+\RequirePackage{tikz}
+\usetikzlibrary{calc}
+\RequirePackage{iftex}
+
+%% ---------------------------------------------------------------------
+%% 1. Tipografia (Open Sans, obrigatoria)
+%% O manual exige a Open Sans; o pacote nao gera a marca com outra fonte.
+%% ---------------------------------------------------------------------
+\ifPDFTeX
+  \IfFileExists{opensans.sty}{%
+    \RequirePackage{opensans}%
+    \newcommand{\iflogomaker@font}{\opensans}%
+  }{%
+    \PackageError{iflogomaker}{O pacote 'opensans' (fonte Open Sans) e obrigatorio}{%
+      Instale o pacote opensans: tlmgr install opensans}%
+    \newcommand{\iflogomaker@font}{\sffamily}%
+  }%
+\else
+  \RequirePackage{fontspec}%
+  \IfFontExistsTF{Open Sans}{%
+    \newfontfamily\iflogomaker@font{Open Sans}%
+  }{%
+    \IfFontExistsTF{OpenSans-Regular.ttf}{%
+      \newfontfamily\iflogomaker@font{OpenSans-Regular.ttf}[BoldFont=OpenSans-Bold.ttf]%
+    }{%
+      \IfFontExistsTF{OpenSans-Regular.otf}{%
+        \newfontfamily\iflogomaker@font{OpenSans-Regular.otf}[BoldFont=OpenSans-Bold.otf]%
+      }{%
+        \PackageError{iflogomaker}{A fonte Open Sans e obrigatoria}{%
+          Instale a familia Open Sans no sistema (fonts-open-sans) ou os
+          arquivos OpenSans-Regular.ttf/otf e OpenSans-Bold.ttf/otf}%
+        \newcommand{\iflogomaker@font}{\sffamily}%
+      }%
+    }%
+  }%
+\fi
+
+%% ---------------------------------------------------------------------
+%% 2. Cores oficiais (manual, p. 14)
+%% ---------------------------------------------------------------------
+\definecolor{ifverde}{HTML}{2F9E41}
+\definecolor{ifvermelho}{HTML}{CD191E}
+\definecolor{ifpreto}{HTML}{000000}
+\definecolor{ifbranco}{HTML}{FFFFFF}
+\definecolor{ifcinza}{HTML}{808080}
+\definecolor{iffundoescuro}{HTML}{1C1C1C}
+
+%% ---------------------------------------------------------------------
+%% 3. Razao altura de caixa / corpo tipografico
+%%    Medida na fonte realmente carregada, para que 0,75x de caixa
+%%    corresponda ao desenho do manual em qualquer motor.
+%% ---------------------------------------------------------------------
+\newlength{\iflogomaker@caph}
+\begingroup
+  \iflogomaker@font\fontsize{100pt}{120pt}\selectfont
+  \setbox0=\hbox{H}%
+  \xdef\iflogomaker@capratio{\strip@pt\dimexpr\ht0\relax}%
+\endgroup
+\pgfmathsetmacro{\iflogomaker@capratio}{\iflogomaker@capratio/100}
+\ifdim\iflogomaker@capratio pt<0.1pt
+  \def\iflogomaker@capratio{0.714}%
+\fi
+
+%% ---------------------------------------------------------------------
+%% 4. Estado interno
+%% ---------------------------------------------------------------------
+\def\iflogomaker@n{0}
+\def\iflogomaker@xpt{0}
+\def\iflogomaker@vertical{0}
+\def\iflogomaker@variacao{2}
+\def\iflogomaker@instituto{}
+\def\iflogomaker@campus{}
+\def\iflogomaker@tipo{Campus}
+\def\iflogomaker@reserva{0}
+\def\iflogomaker@cooperada{0}
+\def\iflogomaker@lado{1}
+\def\iflogomaker@fundo{0}
+\def\iflogomaker@separador{1}
+\def\iflogomaker@estrito{0}
+
+\def\iflogomaker@peso@bold{\bfseries}
+\def\iflogomaker@peso@regular{\mdseries}
+
+%% ---------------------------------------------------------------------
+%% 5. Coleta de linhas de texto
+%%    \iflogomaker@add{caixa}{peso}{grupo}{texto}
+%%    grupos: 1 = marca, 2 = nome, 3 = estrutura
+%% ---------------------------------------------------------------------
+\def\iflogomaker@add#1#2#3#4{%
+  \if\relax\detokenize{#4}\relax\else
+    \xdef\iflogomaker@n{\the\numexpr\iflogomaker@n+1\relax}%
+    \expandafter\gdef\csname iflogomaker@cap@\iflogomaker@n\endcsname{#1}%
+    \expandafter\gdef\csname iflogomaker@peso@\iflogomaker@n\endcsname{#2}%
+    \expandafter\gdef\csname iflogomaker@grupo@\iflogomaker@n\endcsname{#3}%
+    \expandafter\gdef\csname iflogomaker@txt@\iflogomaker@n\endcsname{#4}%
+  \fi
+}
+
+\def\iflogomaker@get#1#2{\csname iflogomaker@#1@#2\endcsname}
+
+%% Quebra o nome em linhas separadas por \\ (quebras explicitas).
+\def\iflogomaker@addnome{\expandafter\iflogomaker@addnome@\iflogomaker@instituto\\\relax\@nil}
+\def\iflogomaker@addnome@#1\\#2\@nil{%
+  \iflogomaker@add{0.75}{regular}{2}{#1}%
+  \ifx\relax#2\relax\else
+    \iflogomaker@addnome@#2\@nil
+  \fi
+}
+
+\def\iflogomaker@addcampus@comtipo{%
+  \ifx\iflogomaker@tipo\@empty
+    \expandafter\iflogomaker@addcampus@\iflogomaker@campus\\\relax\@nil
+  \else
+    \expandafter\iflogomaker@addcampus@tipo\iflogomaker@campus\\\relax\@nil
+  \fi
+}
+\def\iflogomaker@addcampus@#1\\#2\@nil{%
+  \iflogomaker@add{0.75}{regular}{3}{#1}%
+  \ifx\relax#2\relax\else
+    \iflogomaker@addcampus@#2\@nil
+  \fi
+}
+\def\iflogomaker@addcampus@tipo#1\\#2\@nil{%
+  \if\relax\detokenize{#1}\relax
+    \iflogomaker@add{0.75}{regular}{3}{\iflogomaker@tipo}%
+  \else
+    \iflogomaker@add{0.75}{regular}{3}{\iflogomaker@tipo\space#1}%
+  \fi
+  \ifx\relax#2\relax\else
+    \iflogomaker@addcampus@#2\@nil
+  \fi
+}
+
+\def\iflogomaker@addestruturah{%
+  \ifx\iflogomaker@campus\@empty
+    \ifx\iflogomaker@tipo\@empty\else
+      \iflogomaker@add{0.75}{regular}{3}{\iflogomaker@tipo}%
+    \fi
+  \else
+    \ifx\iflogomaker@tipo\@empty
+      \iflogomaker@add{0.75}{regular}{3}{\iflogomaker@campus}%
+    \else
+      \iflogomaker@add{0.75}{regular}{3}{\iflogomaker@tipo\space\iflogomaker@campus}%
+    \fi
+  \fi
+}
+
+\def\iflogomaker@coletar{%
+  \def\iflogomaker@n{0}%
+  \ifnum\iflogomaker@vertical=1
+    \iflogomaker@add{1.00}{bold}{1}{INSTITUTO}%
+    \iflogomaker@add{1.00}{bold}{1}{FEDERAL}%
+    \ifnum\iflogomaker@variacao>1
+      \iflogomaker@addnome
+    \fi
+    \ifnum\iflogomaker@variacao=3
+      \iflogomaker@addcampus@comtipo
+    \fi
+  \else
+    \ifnum\iflogomaker@variacao=1
+      \iflogomaker@add{1.00}{bold}{1}{INSTITUTO FEDERAL}%
+    \fi
+    \ifnum\iflogomaker@variacao=2
+      \iflogomaker@add{1.00}{bold}{1}{INSTITUTO FEDERAL}%
+      \iflogomaker@addnome
+    \fi
+    \ifnum\iflogomaker@variacao=3
+      \iflogomaker@add{1.00}{bold}{1}{INSTITUTO FEDERAL}%
+      \iflogomaker@addnome
+      \iflogomaker@addestruturah
+    \fi
+    \ifnum\iflogomaker@variacao=4
+      \iflogomaker@add{0.75}{bold}{1}{INSTITUTO FEDERAL}%
+      \iflogomaker@add{0.75}{regular}{1}{DE EDUCA\c{C}\~AO, CI\^ENCIA E TECNOLOGIA}%
+    \fi
+    \ifnum\iflogomaker@variacao=5
+      \iflogomaker@add{0.75}{bold}{1}{INSTITUTO FEDERAL}%
+      \iflogomaker@add{0.75}{regular}{1}{DE EDUCA\c{C}\~AO, CI\^ENCIA E TECNOLOGIA}%
+      \iflogomaker@addnome
+    \fi
+  \fi
+}
+
+%% ---------------------------------------------------------------------
+%% 6. Medicao de uma linha
+%% ---------------------------------------------------------------------
+\def\iflogomaker@tipografia#1#2{%
+  \pgfmathsetmacro{\iflogomaker@fs}{#2*\iflogomaker@xpt/\iflogomaker@capratio}%
+  \iflogomaker@font
+  \fontsize{\iflogomaker@fs pt}{\iflogomaker@fs pt}\selectfont
+  \csname iflogomaker@peso@#1\endcsname
+}
+
+\def\iflogomaker@medir#1#2#3{%
+  \begingroup
+    \iflogomaker@tipografia{#1}{#2}%
+    \setbox0=\hbox{#3}%
+    \xdef\iflogomaker@w{\strip@pt\dimexpr\wd0\relax}%
+    \xdef\iflogomaker@h{\strip@pt\dimexpr\ht0\relax}%
+    \xdef\iflogomaker@d{\strip@pt\dimexpr\dp0\relax}%
+  \endgroup
+}
+
+%% ---------------------------------------------------------------------
+%% 7. Calculo das caixas e das margens
+%% ---------------------------------------------------------------------
+\def\iflogomaker@calcula{%
+  \pgfmathsetmacro{\iflogomaker@textx}{3.9*\iflogomaker@xpt}%
+  \pgfmathsetmacro{\iflogomaker@eixo}{1.7*\iflogomaker@xpt}%
+  \pgfmathsetmacro{\iflogomaker@bbx@xmin}{-0.05*\iflogomaker@xpt}%
+  \pgfmathsetmacro{\iflogomaker@bbx@xmax}{3.4*\iflogomaker@xpt}%
+  \pgfmathsetmacro{\iflogomaker@bbx@ymin}{0}%
+  \pgfmathsetmacro{\iflogomaker@bbx@ymax}{4.65*\iflogomaker@xpt}%
+  \pgfmathsetmacro{\iflogomaker@wmax}{0}%
+  \def\iflogomaker@temregra{0}%
+  \ifnum\iflogomaker@vertical=1
+    \pgfmathsetmacro{\iflogomaker@base}{-(0.7+\iflogomaker@get{cap}{1})*\iflogomaker@xpt}%
+    \edef\iflogomaker@capant{\iflogomaker@get{cap}{1}}%
+    \edef\iflogomaker@grupoant{\iflogomaker@get{grupo}{1}}%
+  \fi
+  \count255=1
+  \loop
+    \ifnum\count255<\numexpr\iflogomaker@n+1\relax
+      \edef\iflogomaker@peso{\iflogomaker@get{peso}{\the\count255}}%
+      \edef\iflogomaker@cap{\iflogomaker@get{cap}{\the\count255}}%
+      \edef\iflogomaker@grupo{\iflogomaker@get{grupo}{\the\count255}}%
+      \iflogomaker@medir{\iflogomaker@peso}{\iflogomaker@cap}{\iflogomaker@get{txt}{\the\count255}}%
+      \ifnum\iflogomaker@vertical=1
+        \ifnum\count255>1
+          \ifnum\iflogomaker@grupo=3
+            \ifnum\iflogomaker@grupoant=3
+              \pgfmathsetmacro{\iflogomaker@passo}{1.2*\iflogomaker@xpt}%
+            \else
+              \pgfmathsetmacro{\iflogomaker@passo}{(\iflogomaker@capant+0.8)*\iflogomaker@xpt}%
+              \pgfmathsetmacro{\iflogomaker@yregra}{\iflogomaker@base-0.4*\iflogomaker@xpt}%
+            \fi
+          \else
+            \pgfmathsetmacro{\iflogomaker@passo}{1.2*\iflogomaker@xpt}%
+          \fi
+          \pgfmathsetmacro{\iflogomaker@base}{\iflogomaker@base-\iflogomaker@passo}%
+        \fi
+        \pgfmathsetmacro{\iflogomaker@bbx@xmin}%
+          {min(\iflogomaker@bbx@xmin,\iflogomaker@eixo-0.5*\iflogomaker@w)}%
+        \pgfmathsetmacro{\iflogomaker@bbx@xmax}%
+          {max(\iflogomaker@bbx@xmax,\iflogomaker@eixo+0.5*\iflogomaker@w)}%
+      \else
+        \pgfmathsetmacro{\iflogomaker@base}{(\iflogomaker@n-\the\count255)*1.2*\iflogomaker@xpt}%
+        \pgfmathsetmacro{\iflogomaker@bbx@xmax}%
+          {max(\iflogomaker@bbx@xmax,\iflogomaker@textx+\iflogomaker@w)}%
+      \fi
+      \pgfmathsetmacro{\iflogomaker@bbx@ymin}%
+        {min(\iflogomaker@bbx@ymin,\iflogomaker@base-\iflogomaker@d)}%
+      \pgfmathsetmacro{\iflogomaker@bbx@ymax}%
+        {max(\iflogomaker@bbx@ymax,\iflogomaker@base+\iflogomaker@h)}%
+      \pgfmathsetmacro{\iflogomaker@wmax}{max(\iflogomaker@wmax,\iflogomaker@w)}%
+      \edef\iflogomaker@capant{\iflogomaker@cap}%
+      \edef\iflogomaker@grupoant{\iflogomaker@grupo}%
+      \advance\count255 by 1
+  \repeat
+  %% margens
+  \ifnum\iflogomaker@reserva=1
+    \pgfmathsetmacro{\iflogomaker@mg}{\iflogomaker@xpt}%
+  \else
+    \pgfmathsetmacro{\iflogomaker@mg}{0}%
+  \fi
+  \pgfmathsetmacro{\iflogomaker@mgesq}{\iflogomaker@mg}%
+  \pgfmathsetmacro{\iflogomaker@mgdir}{\iflogomaker@mg}%
+  \pgfmathsetmacro{\iflogomaker@mgtopo}{\iflogomaker@mg}%
+  \pgfmathsetmacro{\iflogomaker@mgbase}{\iflogomaker@mg}%
+  \ifnum\iflogomaker@cooperada=1
+    \pgfmathsetmacro{\iflogomaker@mcoop}{3*\iflogomaker@xpt}%
+    \ifnum\iflogomaker@lado=1
+      \pgfmathsetmacro{\iflogomaker@mgdir}{max(\iflogomaker@mgdir,\iflogomaker@mcoop)}%
+    \fi
+    \ifnum\iflogomaker@lado=2
+      \pgfmathsetmacro{\iflogomaker@mgesq}{max(\iflogomaker@mgesq,\iflogomaker@mcoop)}%
+    \fi
+    \ifnum\iflogomaker@lado=3
+      \pgfmathsetmacro{\iflogomaker@mgtopo}{max(\iflogomaker@mgtopo,\iflogomaker@mcoop)}%
+    \fi
+    \ifnum\iflogomaker@lado=4
+      \pgfmathsetmacro{\iflogomaker@mgbase}{max(\iflogomaker@mgbase,\iflogomaker@mcoop)}%
+    \fi
+  \fi
+  \pgfmathsetmacro{\iflogomaker@dx}{\iflogomaker@mgesq-\iflogomaker@bbx@xmin}%
+  \pgfmathsetmacro{\iflogomaker@dy}{\iflogomaker@mgbase-\iflogomaker@bbx@ymin}%
+  \pgfmathsetmacro{\iflogomaker@larg}{\iflogomaker@bbx@xmax-\iflogomaker@bbx@xmin+\iflogomaker@mgesq+\iflogomaker@mgdir}%
+  \pgfmathsetmacro{\iflogomaker@alt}{\iflogomaker@bbx@ymax-\iflogomaker@bbx@ymin+\iflogomaker@mgbase+\iflogomaker@mgtopo}%
+}
+
+%% ---------------------------------------------------------------------
+%% 8. Desenho
+%% ---------------------------------------------------------------------
+\def\iflogomaker@desenharfundo{%
+  \ifnum\iflogomaker@fundo=1
+    \fill[ifbranco] (0,0) rectangle (\iflogomaker@larg,\iflogomaker@alt);%
+  \fi
+  \ifnum\iflogomaker@fundo=2
+    \fill[iffundoescuro] (0,0) rectangle (\iflogomaker@larg,\iflogomaker@alt);%
+  \fi
+}
+
+\def\iflogomaker@simbolo{%
+  \pgfmathsetmacro{\iflogomaker@ladoquad}{1.0*\iflogomaker@xpt}%
+  \pgfmathsetmacro{\iflogomaker@raio}{0.1*\iflogomaker@xpt}%
+  \fill[\iflogomaker@corquadrado, rounded corners=\iflogomaker@raio pt]
+    (\iflogomaker@dx+1.2*\iflogomaker@xpt,\iflogomaker@dy+3.6*\iflogomaker@xpt) rectangle
+    (\iflogomaker@dx+2.2*\iflogomaker@xpt,\iflogomaker@dy+4.6*\iflogomaker@xpt);
+  \fill[\iflogomaker@corquadrado, rounded corners=\iflogomaker@raio pt]
+    (\iflogomaker@dx+2.4*\iflogomaker@xpt,\iflogomaker@dy+3.6*\iflogomaker@xpt) rectangle
+    (\iflogomaker@dx+3.4*\iflogomaker@xpt,\iflogomaker@dy+4.6*\iflogomaker@xpt);
+  \fill[\iflogomaker@corquadrado, rounded corners=\iflogomaker@raio pt]
+    (\iflogomaker@dx+0.0*\iflogomaker@xpt,\iflogomaker@dy+2.4*\iflogomaker@xpt) rectangle
+    (\iflogomaker@dx+1.0*\iflogomaker@xpt,\iflogomaker@dy+3.4*\iflogomaker@xpt);
+  \fill[\iflogomaker@corquadrado, rounded corners=\iflogomaker@raio pt]
+    (\iflogomaker@dx+1.2*\iflogomaker@xpt,\iflogomaker@dy+2.4*\iflogomaker@xpt) rectangle
+    (\iflogomaker@dx+2.2*\iflogomaker@xpt,\iflogomaker@dy+3.4*\iflogomaker@xpt);
+  \fill[\iflogomaker@corquadrado, rounded corners=\iflogomaker@raio pt]
+    (\iflogomaker@dx+0.0*\iflogomaker@xpt,\iflogomaker@dy+1.2*\iflogomaker@xpt) rectangle
+    (\iflogomaker@dx+1.0*\iflogomaker@xpt,\iflogomaker@dy+2.2*\iflogomaker@xpt);
+  \fill[\iflogomaker@corquadrado, rounded corners=\iflogomaker@raio pt]
+    (\iflogomaker@dx+1.2*\iflogomaker@xpt,\iflogomaker@dy+1.2*\iflogomaker@xpt) rectangle
+    (\iflogomaker@dx+2.2*\iflogomaker@xpt,\iflogomaker@dy+2.2*\iflogomaker@xpt);
+  \fill[\iflogomaker@corquadrado, rounded corners=\iflogomaker@raio pt]
+    (\iflogomaker@dx+2.4*\iflogomaker@xpt,\iflogomaker@dy+1.2*\iflogomaker@xpt) rectangle
+    (\iflogomaker@dx+3.4*\iflogomaker@xpt,\iflogomaker@dy+2.2*\iflogomaker@xpt);
+  \fill[\iflogomaker@corquadrado, rounded corners=\iflogomaker@raio pt]
+    (\iflogomaker@dx+0.0*\iflogomaker@xpt,\iflogomaker@dy+0.0*\iflogomaker@xpt) rectangle
+    (\iflogomaker@dx+1.0*\iflogomaker@xpt,\iflogomaker@dy+1.0*\iflogomaker@xpt);
+  \fill[\iflogomaker@corquadrado, rounded corners=\iflogomaker@raio pt]
+    (\iflogomaker@dx+1.2*\iflogomaker@xpt,\iflogomaker@dy+0.0*\iflogomaker@xpt) rectangle
+    (\iflogomaker@dx+2.2*\iflogomaker@xpt,\iflogomaker@dy+1.0*\iflogomaker@xpt);
+  \fill[\iflogomaker@corcirculo]
+    (\iflogomaker@dx+0.5*\iflogomaker@xpt,\iflogomaker@dy+4.1*\iflogomaker@xpt) circle
+    (0.55*\iflogomaker@xpt);
+}
+
+\def\iflogomaker@desenlatextos{%
+  \ifnum\iflogomaker@vertical=1
+    \pgfmathsetmacro{\iflogomaker@base}{-(0.7+\iflogomaker@get{cap}{1})*\iflogomaker@xpt}%
+  \fi
+  \edef\iflogomaker@capant{\iflogomaker@get{cap}{1}}%
+  \edef\iflogomaker@grupoant{\iflogomaker@get{grupo}{1}}%
+  \count255=1
+  \loop
+    \ifnum\count255<\numexpr\iflogomaker@n+1\relax
+      \edef\iflogomaker@peso{\iflogomaker@get{peso}{\the\count255}}%
+      \edef\iflogomaker@cap{\iflogomaker@get{cap}{\the\count255}}%
+      \edef\iflogomaker@grupo{\iflogomaker@get{grupo}{\the\count255}}%
+      \ifnum\iflogomaker@vertical=1
+        \ifnum\count255>1
+          \ifnum\iflogomaker@grupo=3
+            \ifnum\iflogomaker@grupoant=3
+              \pgfmathsetmacro{\iflogomaker@passo}{1.2*\iflogomaker@xpt}%
+            \else
+              \pgfmathsetmacro{\iflogomaker@passo}{(\iflogomaker@capant+0.8)*\iflogomaker@xpt}%
+              \pgfmathsetmacro{\iflogomaker@yregra}{\iflogomaker@base-0.4*\iflogomaker@xpt}%
+            \fi
+          \else
+            \pgfmathsetmacro{\iflogomaker@passo}{1.2*\iflogomaker@xpt}%
+          \fi
+          \pgfmathsetmacro{\iflogomaker@base}{\iflogomaker@base-\iflogomaker@passo}%
+        \fi
+        \node[anchor=base, inner sep=0pt, outer sep=0pt,
+              text=\iflogomaker@cortexto,
+              font={\iflogomaker@tipografia{\iflogomaker@peso}{\iflogomaker@cap}}] at
+          (\iflogomaker@dx+\iflogomaker@eixo,\iflogomaker@dy+\iflogomaker@base)
+          {\iflogomaker@get{txt}{\the\count255}};
+      \else
+        \pgfmathsetmacro{\iflogomaker@base}{(\iflogomaker@n-\the\count255)*1.2*\iflogomaker@xpt}%
+        \node[anchor=base west, inner sep=0pt, outer sep=0pt,
+              text=\iflogomaker@cortexto,
+              font={\iflogomaker@tipografia{\iflogomaker@peso}{\iflogomaker@cap}}] at
+          (\iflogomaker@dx+\iflogomaker@textx,\iflogomaker@dy+\iflogomaker@base)
+          {\iflogomaker@get{txt}{\the\count255}};
+      \fi
+      \edef\iflogomaker@capant{\iflogomaker@cap}%
+      \edef\iflogomaker@grupoant{\iflogomaker@grupo}%
+      \advance\count255 by 1
+  \repeat
+}
+
+\def\iflogomaker@regua{%
+  \ifnum\iflogomaker@vertical=1
+    \ifnum\iflogomaker@separador=1
+      \ifcsname iflogomaker@yregra\endcsname
+        \pgfmathsetmacro{\iflogomaker@wregra}{\iflogomaker@wmax+1.0*\iflogomaker@xpt}%
+        \pgfmathsetmacro{\iflogomaker@espregra}{0.05*\iflogomaker@xpt}%
+        \draw[\iflogomaker@corregra, line width=\iflogomaker@espregra pt]
+          (\iflogomaker@dx+\iflogomaker@eixo-0.5*\iflogomaker@wregra,\iflogomaker@dy+\iflogomaker@yregra) --
+          (\iflogomaker@dx+\iflogomaker@eixo+0.5*\iflogomaker@wregra,\iflogomaker@dy+\iflogomaker@yregra);
+      \fi
+    \fi
+  \fi
+}
+
+\def\iflogomaker@desenhar#1{%
+  \pgfmathsetlengthmacro{\iflogomaker@xlen}{#1/4.65}%
+  \pgfmathsetmacro{\iflogomaker@xpt}{\strip@pt\dimexpr\iflogomaker@xlen\relax}%
+  \ifdim\dimexpr#1\relax<10mm\relax
+    \ifnum\iflogomaker@estrito=1
+      \PackageError{iflogomaker}{Altura do simbolo (\the\dimexpr#1\relax) abaixo do
+        minimo de 10mm (1cm) para impressao}{Use uma altura de pelo menos 10mm.}%
+    \else
+      \PackageWarningNoLine{iflogomaker}{Altura do simbolo abaixo do minimo de
+        10mm (1cm) para impressao (manual, p. 13)}%
+    \fi
+  \fi
+  \ifnum\iflogomaker@vertical=1
+    \ifnum\iflogomaker@variacao>3
+      \PackageError{iflogomaker}{A versao vertical com DE EDUCACAO, CIENCIA E
+        TECNOLOGIA e vedada pelo manual (paginas 11 e 17)}{%
+        Use variacao=nome ou variacao=nome-estrutura na vertical, ou
+        layout=horizontal.}%
+    \fi
+  \fi
+  \ifnum\iflogomaker@variacao=2\ifx\iflogomaker@instituto\@empty
+    \PackageError{iflogomaker}{A variacao 'nome' exige o campo instituto}{%
+      Informe instituto={...} ou escolha variacao=institucional.}%
+  \fi\fi
+  \ifnum\iflogomaker@variacao=3\ifx\iflogomaker@instituto\@empty
+    \PackageError{iflogomaker}{A variacao 'nome-estrutura' exige o campo instituto}{%
+      Informe instituto={...}.}%
+  \fi\fi
+  \ifnum\iflogomaker@variacao=3\ifx\iflogomaker@campus\@empty
+    \PackageError{iflogomaker}{A variacao 'nome-estrutura' exige o campo campus}{%
+      Informe campus={...}.}%
+  \fi\fi
+  \ifnum\iflogomaker@variacao=5\ifx\iflogomaker@instituto\@empty
+    \PackageError{iflogomaker}{A variacao 'completa-nome' exige o campo instituto}{%
+      Informe instituto={...}.}%
+  \fi\fi
+  \ifnum\iflogomaker@fundo=1\ifnum\iflogomaker@reserva=0
+    \def\iflogomaker@reserva{1}%
+    \PackageWarningNoLine{iflogomaker}{Caixa branca de protecao exige a reserva de
+      integridade de 1x; a reserva foi ativada automaticamente (manual, p. 19)}%
+  \fi\fi
+  \iflogomaker@coletar
+  \ifnum\iflogomaker@n=0
+    \PackageError{iflogomaker}{Nenhuma linha de texto foi definida}{%
+      Verifique os campos instituto e campus.}%
+  \fi
+  \iflogomaker@calcula
+  \begin{tikzpicture}[x=1pt,y=1pt,baseline=0pt]
+    \path[use as bounding box] (0,0) rectangle (\iflogomaker@larg,\iflogomaker@alt);
+    \iflogomaker@desenharfundo
+    \iflogomaker@simbolo
+    \iflogomaker@desenlatextos
+    \iflogomaker@regua
+  \end{tikzpicture}%
+}
+
+%% ---------------------------------------------------------------------
+%% 9. Chaves
+%% ---------------------------------------------------------------------
+\pgfkeys{/iflogomaker/.is family}
+
+\pgfkeys{/iflogomaker, layout/.is choice,
+  layout/horizontal/.code={\def\iflogomaker@vertical{0}},
+  layout/vertical/.code={\def\iflogomaker@vertical{1}},
+  layout/h/.forward to=/iflogomaker/layout/horizontal,
+  layout/v/.forward to=/iflogomaker/layout/vertical,
+  orientacao/.style={/iflogomaker/layout=#1},
+}
+
+\pgfkeys{/iflogomaker, variacao/.is choice,
+  variacao/institucional/.code={\def\iflogomaker@variacao{1}},
+  variacao/pura/.code={\def\iflogomaker@variacao{1}},
+  variacao/nome/.code={\def\iflogomaker@variacao{2}},
+  variacao/padrao/.code={\def\iflogomaker@variacao{2}},
+  variacao/nome-estrutura/.code={\def\iflogomaker@variacao{3}},
+  variacao/campus/.code={\def\iflogomaker@variacao{3}},
+  variacao/completa/.code={\def\iflogomaker@variacao{4}},
+  variacao/institucional-completa/.code={\def\iflogomaker@variacao{4}},
+  variacao/completa-nome/.code={\def\iflogomaker@variacao{5}},
+}
+
+\pgfkeys{/iflogomaker,
+  instituto/.store in=\iflogomaker@instituto,
+  campus/.store in=\iflogomaker@campus,
+  estrutura/.style={/iflogomaker/campus=#1},
+  tipo-estrutura/.store in=\iflogomaker@tipo,
+  tipo/.style={/iflogomaker/tipo-estrutura=#1},
+}
+
+\pgfkeys{/iflogomaker, reserva/.is choice,
+  reserva/true/.code={\def\iflogomaker@reserva{1}},
+  reserva/sim/.code={\def\iflogomaker@reserva{1}},
+  reserva/false/.code={\def\iflogomaker@reserva{0}},
+  reserva/nao/.code={\def\iflogomaker@reserva{0}},
+}
+
+\pgfkeys{/iflogomaker, cooperada/.is choice,
+  cooperada/true/.code={\def\iflogomaker@cooperada{1}},
+  cooperada/false/.code={\def\iflogomaker@cooperada{0}},
+}
+
+\pgfkeys{/iflogomaker, lado-cooperada/.is choice,
+  lado-cooperada/direita/.code={\def\iflogomaker@lado{1}},
+  lado-cooperada/esquerda/.code={\def\iflogomaker@lado{2}},
+  lado-cooperada/cima/.code={\def\iflogomaker@lado{3}},
+  lado-cooperada/baixo/.code={\def\iflogomaker@lado{4}},
+}
+
+\pgfkeys{/iflogomaker, separador/.is choice,
+  separador/true/.code={\def\iflogomaker@separador{1}},
+  separador/false/.code={\def\iflogomaker@separador{0}},
+}
+
+\pgfkeys{/iflogomaker, estrito/.is choice,
+  estrito/true/.code={\def\iflogomaker@estrito{1}},
+  estrito/false/.code={\def\iflogomaker@estrito{0}},
+}
+
+\pgfkeys{/iflogomaker, fundo/.is choice,
+  fundo/transparente/.code={\def\iflogomaker@fundo{0}},
+  fundo/branco/.code={\def\iflogomaker@fundo{1}},
+  fundo/escuro/.code={\def\iflogomaker@fundo{2}},
+}
+
+\pgfkeys{/iflogomaker, esquema/.is choice,
+  esquema/colorida/.code={%
+    \def\iflogomaker@corquadrado{ifverde}%
+    \def\iflogomaker@corcirculo{ifvermelho}%
+    \def\iflogomaker@cortexto{ifpreto}%
+    \def\iflogomaker@corregra{ifverde}%
+  },
+  esquema/colorida-escura/.code={%
+    \def\iflogomaker@corquadrado{ifverde}%
+    \def\iflogomaker@corcirculo{ifvermelho}%
+    \def\iflogomaker@cortexto{ifbranco}%
+    \def\iflogomaker@corregra{ifverde}%
+  },
+  esquema/mono-positiva/.code={%
+    \def\iflogomaker@corquadrado{ifpreto}%
+    \def\iflogomaker@corcirculo{ifpreto}%
+    \def\iflogomaker@cortexto{ifpreto}%
+    \def\iflogomaker@corregra{ifpreto}%
+  },
+  esquema/mono-negativa/.code={%
+    \def\iflogomaker@corquadrado{ifbranco}%
+    \def\iflogomaker@corcirculo{ifbranco}%
+    \def\iflogomaker@cortexto{ifbranco}%
+    \def\iflogomaker@corregra{ifbranco}%
+  },
+  esquema/cinza/.code={%
+    \def\iflogomaker@corquadrado{ifpreto}%
+    \def\iflogomaker@corcirculo{ifcinza}%
+    \def\iflogomaker@cortexto{ifpreto}%
+    \def\iflogomaker@corregra{ifpreto}%
+  },
+  esquema/mono/.style={/iflogomaker/esquema/mono-positiva},
+}
+
+\def\iflogomaker@padroes{%
+  \def\iflogomaker@vertical{0}%
+  \def\iflogomaker@variacao{2}%
+  \def\iflogomaker@instituto{}%
+  \def\iflogomaker@campus{}%
+  \def\iflogomaker@tipo{Campus}%
+  \def\iflogomaker@reserva{0}%
+  \def\iflogomaker@cooperada{0}%
+  \def\iflogomaker@lado{1}%
+  \def\iflogomaker@fundo{0}%
+  \def\iflogomaker@separador{1}%
+  \def\iflogomaker@estrito{0}%
+  \def\iflogomaker@corquadrado{ifverde}%
+  \def\iflogomaker@corcirculo{ifvermelho}%
+  \def\iflogomaker@cortexto{ifpreto}%
+  \def\iflogomaker@corregra{ifverde}%
+}
+
+%% ---------------------------------------------------------------------
+%% 10. Interface publica
+%% ---------------------------------------------------------------------
+\newcommand{\iflogomaker}[2][]{%
+  \begingroup
+    \iflogomaker@padroes
+    \pgfkeys{/iflogomaker/.cd,#1}%
+    \iflogomaker@desenhar{#2}%
+  \endgroup
+}
+\let\iflogomakersignature\iflogomaker
+
+\endinput

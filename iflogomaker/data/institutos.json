@@ -1,0 +1,264 @@
+{
+  "versao": "1.0.0",
+  "atualizado_em": "2026-12-05",
+  "fonte": "Rede Federal de Educação Profissional, Científica e Tecnológica (38 institutos)",
+  "observacao": "O campo 'nome' é o complemento usado na assinatura (linha 2), como no manual ('INSTITUTO FEDERAL / Acre'). 'nome_completo' é a denominação legal. Os campi são exemplos editáveis: confirme a denominação oficial da unidade.",
+  "institutos": [
+    {
+      "sigla": "IFAC",
+      "nome": "Acre",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Acre",
+      "uf": "AC"
+    },
+    {
+      "sigla": "IFAL",
+      "nome": "Alagoas",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia de Alagoas",
+      "uf": "AL"
+    },
+    {
+      "sigla": "IFAP",
+      "nome": "Amapá",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Amapá",
+      "uf": "AP"
+    },
+    {
+      "sigla": "IFAM",
+      "nome": "Amazonas",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Amazonas",
+      "uf": "AM"
+    },
+    {
+      "sigla": "IFBA",
+      "nome": "Bahia",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia da Bahia",
+      "uf": "BA"
+    },
+    {
+      "sigla": "IF Baiano",
+      "nome": "Baiano",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia Baiano",
+      "uf": "BA"
+    },
+    {
+      "sigla": "IFB",
+      "nome": "Brasília",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia de Brasília",
+      "uf": "DF"
+    },
+    {
+      "sigla": "IFCE",
+      "nome": "Ceará",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Ceará",
+      "uf": "CE"
+    },
+    {
+      "sigla": "IFES",
+      "nome": "Espírito Santo",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Espírito Santo",
+      "uf": "ES"
+    },
+    {
+      "sigla": "IFG",
+      "nome": "Goiás",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia de Goiás",
+      "uf": "GO"
+    },
+    {
+      "sigla": "IF Goiano",
+      "nome": "Goiano",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia Goiano",
+      "uf": "GO"
+    },
+    {
+      "sigla": "IFMA",
+      "nome": "Maranhão",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Maranhão",
+      "uf": "MA"
+    },
+    {
+      "sigla": "IFMG",
+      "nome": "Minas Gerais",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia de Minas Gerais",
+      "uf": "MG"
+    },
+    {
+      "sigla": "IFNMG",
+      "nome": "Norte de Minas Gerais",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Norte de Minas Gerais",
+      "uf": "MG"
+    },
+    {
+      "sigla": "IFSudesteMG",
+      "nome": "Sudeste de Minas Gerais",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Sudeste de Minas Gerais",
+      "uf": "MG"
+    },
+    {
+      "sigla": "IFSULDEMINAS",
+      "nome": "Sul de Minas Gerais",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Sul de Minas Gerais",
+      "uf": "MG"
+    },
+    {
+      "sigla": "IFTM",
+      "nome": "Triângulo Mineiro",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Triângulo Mineiro",
+      "uf": "MG"
+    },
+    {
+      "sigla": "IFMT",
+      "nome": "Mato Grosso",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia de Mato Grosso",
+      "uf": "MT"
+    },
+    {
+      "sigla": "IFMS",
+      "nome": "Mato Grosso do Sul",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia de Mato Grosso do Sul",
+      "uf": "MS"
+    },
+    {
+      "sigla": "IFPA",
+      "nome": "Pará",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Pará",
+      "uf": "PA"
+    },
+    {
+      "sigla": "IFPB",
+      "nome": "Paraíba",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia da Paraíba",
+      "uf": "PB"
+    },
+    {
+      "sigla": "IFPE",
+      "nome": "Pernambuco",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia de Pernambuco",
+      "uf": "PE"
+    },
+    {
+      "sigla": "IFSertãoPE",
+      "nome": "Sertão Pernambucano",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Sertão Pernambucano",
+      "uf": "PE"
+    },
+    {
+      "sigla": "IFPI",
+      "nome": "Piauí",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Piauí",
+      "uf": "PI"
+    },
+    {
+      "sigla": "IFPR",
+      "nome": "Paraná",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Paraná",
+      "uf": "PR"
+    },
+    {
+      "sigla": "IFRJ",
+      "nome": "Rio de Janeiro",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Rio de Janeiro",
+      "uf": "RJ"
+    },
+    {
+      "sigla": "IFF",
+      "nome": "Fluminense",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia Fluminense",
+      "uf": "RJ"
+    },
+    {
+      "sigla": "IFRN",
+      "nome": "Rio Grande do Norte",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte",
+      "uf": "RN"
+    },
+    {
+      "sigla": "IFRS",
+      "nome": "Rio Grande do Sul",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Sul",
+      "uf": "RS"
+    },
+    {
+      "sigla": "IFFarroupilha",
+      "nome": "Farroupilha",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia Farroupilha",
+      "uf": "RS"
+    },
+    {
+      "sigla": "IFSul",
+      "nome": "Sul-rio-grandense",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia Sul-rio-grandense",
+      "uf": "RS"
+    },
+    {
+      "sigla": "IFRO",
+      "nome": "Rondônia",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia de Rondônia",
+      "uf": "RO"
+    },
+    {
+      "sigla": "IFRR",
+      "nome": "Roraima",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia de Roraima",
+      "uf": "RR"
+    },
+    {
+      "sigla": "IFSC",
+      "nome": "Santa Catarina",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia de Santa Catarina",
+      "uf": "SC"
+    },
+    {
+      "sigla": "IFC",
+      "nome": "Catarinense",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia Catarinense",
+      "uf": "SC"
+    },
+    {
+      "sigla": "IFSP",
+      "nome": "São Paulo",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia de São Paulo",
+      "uf": "SP"
+    },
+    {
+      "sigla": "IFS",
+      "nome": "Sergipe",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia de Sergipe",
+      "uf": "SE"
+    },
+    {
+      "sigla": "IFTO",
+      "nome": "Tocantins",
+      "nome_completo": "Instituto Federal de Educação, Ciência e Tecnologia do Tocantins",
+      "uf": "TO"
+    }
+  ],
+  "tipos_estrutura": [
+    "Campus",
+    "Campus Avançado",
+    "Polo de Inovação",
+    "Polo de Educação a Distância",
+    "Centro de Referência",
+    "Reitoria"
+  ],
+  "campi": {
+    "IFMT": [
+      "Alta Floresta",
+      "Barra do Garças",
+      "Cáceres - Prof. Olegário Baldo",
+      "Campo Novo do Parecis",
+      "Confresa - Antônio Porto e Silva",
+      "Cuiabá - Cel. Octayde Jorge da Silva",
+      "Juína",
+      "Lucas do Rio Verde",
+      "Pontes e Lacerda - Fronteira Oeste",
+      "Primavera do Leste",
+      "Rondonópolis",
+      "São Vicente",
+      "Sinop",
+      "Sorriso",
+      "Tangará da Serra",
+      "Várzea Grande"
+    ]
+  }
+}
