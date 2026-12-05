@@ -15,7 +15,7 @@ geometria precisam de justificativa documental (página e figura do manual).
     ruff check iflogomaker tests scripts
     pytest
 
-Se alterar o iflogomaker.sty, rode também:
+Se alterar o instituto-federal-logomaker.sty, rode também:
 
     python scripts/sincronizar_latex.py
     pytest tests/test_latex.py

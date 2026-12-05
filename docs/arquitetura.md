@@ -90,7 +90,7 @@ em todas as plataformas.
 - modo CMYK usa os valores oficiais do manual (DeviceCMYK);
 - página do tamanho exato do canvas, sem bleed.
 
-### TikZ (renderer_latex.py e iflogomaker.sty)
+### TikZ (renderer_latex.py e instituto-federal-logomaker.sty)
 
 O snippet gerado é autocontido: cores, fonte e coordenadas em milímetros.
 Usa 
@@ -99,7 +99,7 @@ ode[anchor=base west] para texto alinhado à esquerda e
 ode[anchor=base] para texto centralizado — o TeX mede a própria largura, o
 que evita depender das métricas do Python para centralizar.
 
-O iflogomaker.sty aplica o mesmo algoritmo em PGF/TikZ:
+O instituto-federal-logomaker.sty aplica o mesmo algoritmo em PGF/TikZ:
 
 - calcula x a partir da altura pedida (x = altura/4,65);
 - mede a altura de caixa da fonte carregada (não assume a métrica do TTF),
@@ -120,7 +120,7 @@ Os testes de integração (tests/test_latex.py):
 1. compilam o snippet TikZ com pdfLaTeX e comparam o tamanho da página com o
    canvas calculado pelo Python (tolerância 0,3 pt);
 2. compilam o .sty com pdfLaTeX, XeLaTeX e LuaLaTeX;
-3. verificam que a cópia embutida em iflogomaker/data/latex/iflogomaker.sty é idêntica
+3. verificam que a cópia embutida em iflogomaker/data/latex/instituto-federal-logomaker.sty é idêntica
    ao repositório iflogomaker-latex (script scripts/sincronizar_latex.py).
 
 O teste de raster (tests/test_parity.py) mede a área dos 9 quadrados e do

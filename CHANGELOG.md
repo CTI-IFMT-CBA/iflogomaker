@@ -23,7 +23,7 @@ Versionamento semântico.
   e sete downloads.
 - Presets dos 38 institutos, tipos de estrutura e campi de exemplo do IFMT.
 - Guardrails E100–E124 e avisos W110–W160 com códigos estáveis.
-- Pacote LaTeX iflogomaker.sty (repositório iflogomaker-latex), compatível com pdfLaTeX,
+- Pacote LaTeX instituto-federal-logomaker.sty (repositório iflogomaker-latex), compatível com pdfLaTeX,
   XeLaTeX e LuaLaTeX, com documentação e testes l3build.
 - 110+ testes (unidade, renderização, CLI, app, LaTeX e paridade raster).
 - CI (GitHub Actions) e scripts de geração de exemplos/sincronização.

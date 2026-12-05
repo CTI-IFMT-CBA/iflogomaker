@@ -98,10 +98,10 @@ def test_pacote_zip_conteudo():
     dados = pacote_zip(d)
     with zipfile.ZipFile(__import__("io").BytesIO(dados)) as z:
         nomes = set(z.namelist())
-        assert "iflogomaker/iflogomaker.sty" in nomes
+        assert "instituto-federal-logomaker/instituto-federal-logomaker.sty" in nomes
         assert "iflogomaker/exemplo.tex" in nomes
         assert "iflogomaker/README.md" in nomes
-        assert z.read("iflogomaker/iflogomaker.sty").startswith(b"%% iflogomaker.sty")
+        assert z.read("instituto-federal-logomaker/instituto-federal-logomaker.sty").startswith(b"%% instituto-federal-logomaker.sty")
 
 
 def test_preparar_forca_apenas_tamanho():

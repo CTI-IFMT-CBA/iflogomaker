@@ -221,7 +221,7 @@ def _ler_recurso(*partes: str) -> bytes:
 README_PACOTE = r"""Pacote iflogomaker (LaTeX)
 =====================
 
-\usepackage{iflogomaker}
+\usepackage{instituto-federal-logomaker}
 
 \iflogomaker[layout=horizontal, variacao=nome, instituto={Mato Grosso}]{25mm}
 
@@ -235,7 +235,7 @@ def pacote_zip(desenho: Desenho, *, dpi: int = 300) -> bytes:
     """Gera um ZIP com o pacote LaTeX e um exemplo pronto para compilar."""
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("iflogomaker/iflogomaker.sty", _ler_recurso("data", "latex", "iflogomaker.sty"))
+        z.writestr("instituto-federal-logomaker/instituto-federal-logomaker.sty", _ler_recurso("data", "latex", "instituto-federal-logomaker.sty"))
         z.writestr("iflogomaker/README.md", README_PACOTE)
         z.writestr(
             "iflogomaker/exemplo.tex",

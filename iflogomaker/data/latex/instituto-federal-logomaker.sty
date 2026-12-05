@@ -1,4 +1,4 @@
-%% iflogomaker.sty - Assinatura da marca Instituto Federal (Rede Federal)
+%% instituto-federal-logomaker.sty - Assinatura da marca Instituto Federal (Rede Federal)
 %% Copyright (C) 2026 Robert de Amorim Pontes
 %%
 %% This work may be distributed and/or modified under the conditions of
@@ -9,7 +9,7 @@
 %% 3. ed. (2015), instituido pela Portaria Setec/MEC n. 31/2015.
 %%
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{iflogomaker}[2026/12/05 v1.0.0 Marca Instituto Federal]
+\ProvidesPackage{instituto-federal-logomaker}[2026/12/05 v1.0.0 Marca Instituto Federal]
 
 \RequirePackage{tikz}
 \usetikzlibrary{calc}
@@ -24,7 +24,7 @@
     \RequirePackage{opensans}%
     \newcommand{\iflogomaker@font}{\opensans}%
   }{%
-    \PackageError{iflogomaker}{O pacote 'opensans' (fonte Open Sans) e obrigatorio}{%
+    \PackageError{instituto-federal-logomaker}{O pacote 'opensans' (fonte Open Sans) e obrigatorio}{%
       Instale o pacote opensans: tlmgr install opensans}%
     \newcommand{\iflogomaker@font}{\sffamily}%
   }%
@@ -39,7 +39,7 @@
       \IfFontExistsTF{OpenSans-Regular.otf}{%
         \newfontfamily\iflogomaker@font{OpenSans-Regular.otf}[BoldFont=OpenSans-Bold.otf]%
       }{%
-        \PackageError{iflogomaker}{A fonte Open Sans e obrigatoria}{%
+        \PackageError{instituto-federal-logomaker}{A fonte Open Sans e obrigatoria}{%
           Instale a familia Open Sans no sistema (fonts-open-sans) ou os
           arquivos OpenSans-Regular.ttf/otf e OpenSans-Bold.ttf/otf}%
         \newcommand{\iflogomaker@font}{\sffamily}%
@@ -412,45 +412,45 @@
   \pgfmathsetmacro{\iflogomaker@xpt}{\strip@pt\dimexpr\iflogomaker@xlen\relax}%
   \ifdim\dimexpr#1\relax<10mm\relax
     \ifnum\iflogomaker@estrito=1
-      \PackageError{iflogomaker}{Altura do simbolo (\the\dimexpr#1\relax) abaixo do
+      \PackageError{instituto-federal-logomaker}{Altura do simbolo (\the\dimexpr#1\relax) abaixo do
         minimo de 10mm (1cm) para impressao}{Use uma altura de pelo menos 10mm.}%
     \else
-      \PackageWarningNoLine{iflogomaker}{Altura do simbolo abaixo do minimo de
+      \PackageWarningNoLine{instituto-federal-logomaker}{Altura do simbolo abaixo do minimo de
         10mm (1cm) para impressao (manual, p. 13)}%
     \fi
   \fi
   \ifnum\iflogomaker@vertical=1
     \ifnum\iflogomaker@variacao>3
-      \PackageError{iflogomaker}{A versao vertical com DE EDUCACAO, CIENCIA E
+      \PackageError{instituto-federal-logomaker}{A versao vertical com DE EDUCACAO, CIENCIA E
         TECNOLOGIA e vedada pelo manual (paginas 11 e 17)}{%
         Use variacao=nome ou variacao=nome-estrutura na vertical, ou
         layout=horizontal.}%
     \fi
   \fi
   \ifnum\iflogomaker@variacao=2\ifx\iflogomaker@instituto\@empty
-    \PackageError{iflogomaker}{A variacao 'nome' exige o campo instituto}{%
+    \PackageError{instituto-federal-logomaker}{A variacao 'nome' exige o campo instituto}{%
       Informe instituto={...} ou escolha variacao=institucional.}%
   \fi\fi
   \ifnum\iflogomaker@variacao=3\ifx\iflogomaker@instituto\@empty
-    \PackageError{iflogomaker}{A variacao 'nome-estrutura' exige o campo instituto}{%
+    \PackageError{instituto-federal-logomaker}{A variacao 'nome-estrutura' exige o campo instituto}{%
       Informe instituto={...}.}%
   \fi\fi
   \ifnum\iflogomaker@variacao=3\ifx\iflogomaker@campus\@empty
-    \PackageError{iflogomaker}{A variacao 'nome-estrutura' exige o campo campus}{%
+    \PackageError{instituto-federal-logomaker}{A variacao 'nome-estrutura' exige o campo campus}{%
       Informe campus={...}.}%
   \fi\fi
   \ifnum\iflogomaker@variacao=5\ifx\iflogomaker@instituto\@empty
-    \PackageError{iflogomaker}{A variacao 'completa-nome' exige o campo instituto}{%
+    \PackageError{instituto-federal-logomaker}{A variacao 'completa-nome' exige o campo instituto}{%
       Informe instituto={...}.}%
   \fi\fi
   \ifnum\iflogomaker@fundo=1\ifnum\iflogomaker@reserva=0
     \def\iflogomaker@reserva{1}%
-    \PackageWarningNoLine{iflogomaker}{Caixa branca de protecao exige a reserva de
+    \PackageWarningNoLine{instituto-federal-logomaker}{Caixa branca de protecao exige a reserva de
       integridade de 1x; a reserva foi ativada automaticamente (manual, p. 19)}%
   \fi\fi
   \iflogomaker@coletar
   \ifnum\iflogomaker@n=0
-    \PackageError{iflogomaker}{Nenhuma linha de texto foi definida}{%
+    \PackageError{instituto-federal-logomaker}{Nenhuma linha de texto foi definida}{%
       Verifique os campos instituto e campus.}%
   \fi
   \iflogomaker@calcula

@@ -31,13 +31,13 @@ def _media_box(pdf: Path) -> tuple[float, float]:
 
 
 def test_sty_sincronizado():
-    origem = RAIZ / "iflogomaker-latex" / "iflogomaker.sty"
+    origem = RAIZ / "iflogomaker-latex" / "instituto-federal-logomaker.sty"
     if not origem.exists():
         pytest.skip("repositório iflogomaker-latex não está presente")
-    copia = RAIZ / "iflogomaker" / "data" / "latex" / "iflogomaker.sty"
+    copia = RAIZ / "iflogomaker" / "data" / "latex" / "instituto-federal-logomaker.sty"
     assert copia.exists()
     assert origem.read_bytes() == copia.read_bytes(), (
-        "iflogomaker.sty divergiu da cópia embutida no pacote Python; "
+        "instituto-federal-logomaker.sty divergiu da cópia embutida no pacote Python; "
         "rode scripts/sincronizar_latex.py"
     )
 
@@ -84,7 +84,7 @@ def test_snippet_para_colar_compila(pdflatex, tmp_path):
 def _documento_sty(linhas: str) -> str:
     return (
         "\\documentclass{article}\n"
-        "\\usepackage{iflogomaker}\n"
+        "\\usepackage{instituto-federal-logomaker}\n"
         "\\pagestyle{empty}\n"
         "\\begin{document}\n"
         f"{linhas}\n"
@@ -129,7 +129,7 @@ def test_sty_gera_pagina_do_tamanho_do_canvas(pdflatex, sty, tmp_path):
     tex = tmp_path / "tamanho.tex"
     tex.write_text(
         "\\documentclass[border=0pt]{standalone}\n"
-        "\\usepackage{iflogomaker}\n"
+        "\\usepackage{instituto-federal-logomaker}\n"
         "\\begin{document}\n"
         "\\iflogomaker[layout=horizontal, variacao=nome, instituto={Mato Grosso},"
         " reserva=true]{25mm}\n"

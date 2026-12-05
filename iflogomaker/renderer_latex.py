@@ -156,7 +156,7 @@ def renderizar(
     )
     aviso = (
         "% Requer apenas tikz. Para fidelidade tipográfica use o pacote iflogomaker\n"
-        "% (\\usepackage{iflogomaker}) com a fonte Open Sans; sem ele a fonte cai\n"
+        "% (\\usepackage{instituto-federal-logomaker}) com a fonte Open Sans; sem ele a fonte cai\n"
         "% para a sans-serif do documento."
     )
     if not documento:

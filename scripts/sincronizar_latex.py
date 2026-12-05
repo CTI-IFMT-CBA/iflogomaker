@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copia iflogomaker.sty do repositório LaTeX para o pacote Python.
+"""Copia instituto-federal-logomaker.sty do repositório LaTeX para o pacote Python.
 
 O repositório iflogomaker-latex é a fonte de verdade do pacote LaTeX. O pacote
 Python embute uma cópia para conseguir montar o ZIP de download. Rode este
@@ -12,8 +12,8 @@ import shutil
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-ORIGEM = RAIZ / "iflogomaker-latex" / "iflogomaker.sty"
-DESTINO = RAIZ / "iflogomaker" / "data" / "latex" / "iflogomaker.sty"
+ORIGEM = RAIZ / "iflogomaker-latex" / "instituto-federal-logomaker.sty"
+DESTINO = RAIZ / "iflogomaker" / "data" / "latex" / "instituto-federal-logomaker.sty"
 
 
 def main() -> int:

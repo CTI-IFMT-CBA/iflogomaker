@@ -37,13 +37,13 @@ def lualatex() -> str:
 @pytest.fixture(scope="session")
 def sty() -> Path:
     candidatos = [
-        RAIZ / "iflogomaker-latex" / "iflogomaker.sty",
-        RAIZ / "iflogomaker" / "data" / "latex" / "iflogomaker.sty",
+        RAIZ / "iflogomaker-latex" / "instituto-federal-logomaker.sty",
+        RAIZ / "iflogomaker" / "data" / "latex" / "instituto-federal-logomaker.sty",
     ]
     for caminho in candidatos:
         if caminho.exists():
             return caminho
-    pytest.skip("iflogomaker.sty não encontrado")
+    pytest.skip("instituto-federal-logomaker.sty não encontrado")
     raise AssertionError("inalcançável")
 
 

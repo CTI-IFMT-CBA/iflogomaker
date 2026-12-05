@@ -71,7 +71,7 @@ reserva de integridade de **1x**, assinatura cooperada de **3x** e tipografia
 | PNG | 72/150/300/600 dpi, transparente ou com fundo |
 | JPG | compressão configurável, fundo composto em branco |
 | TEX | trecho TikZ pronto para colar (--tex-completo gera documento autocontido) |
-| ZIP | pacote LaTeX (iflogomaker.sty + exemplo + licença) |
+| ZIP | pacote LaTeX (instituto-federal-logomaker.sty + exemplo + licença) |
 
 ---
 
@@ -232,11 +232,11 @@ __init__.py na raiz do repositorio.
 
 ## LaTeX
 
-O pacote iflogomaker.sty vive em um repositório separado,
+O pacote instituto-federal-logomaker.sty vive em um repositório separado,
 [**iflogomaker-latex**](https://github.com/CTI-IFMT-CBA/iflogomaker-latex) (licença LPPL 1.3c).
 
     \documentclass{article}
-    \usepackage{iflogomaker}
+    \usepackage{instituto-federal-logomaker}
     \begin{document}
     \iflogomaker[layout=horizontal, variacao=nome, instituto={Mato Grosso}]{25mm}
 
@@ -327,7 +327,7 @@ continua. Apenas a redução máxima (E110) pode ser forçada com --forcar.
       api.py             # validação + exportação
       cli.py             # Typer
       app.py             # Streamlit
-      data/              # fontes, institutos.json e iflogomaker.sty
+      data/              # fontes, institutos.json e instituto-federal-logomaker.sty
     tests/               # 110+ testes (unidade, renderização, CLI, app, LaTeX)
     docs/                # geometria, arquitetura e imagens
     scripts/             # geração de exemplos e sincronização do .sty
@@ -342,7 +342,7 @@ continua. Apenas a redução máxima (E110) pode ser forçada com --forcar.
     ruff check iflogomaker tests scripts
 
 Com TeX Live instalado (pdflatex, xelatex, lualatex e pdfinfo), os testes de
-compilação verificam que o snippet TikZ e o iflogomaker.sty geram páginas do
+compilação verificam que o snippet TikZ e o instituto-federal-logomaker.sty geram páginas do
 tamanho exato calculado pelo núcleo Python.
 
 ---
