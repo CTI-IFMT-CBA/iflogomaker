@@ -327,6 +327,31 @@ def _botoes_download(desenho, dpi: int, texto_svg: str, cmyk: bool) -> None:
     )
 
 
+def _rodape() -> None:
+    """Rodapé com autoria, contato, licença, citação e aviso de independência."""
+    st.divider()
+    st.markdown(
+        "**iflogomaker** — gerador independente da marca Instituto Federal. "
+        "Não é um produto oficial do MEC, da Setec ou dos Institutos Federais; "
+        "projeto de hobby, sem fins comerciais."
+    )
+    st.markdown(
+        "Autor: **Robert de Amorim Pontes** · "
+        "[robert.pontes@ifmt.edu.br](mailto:robert.pontes@ifmt.edu.br) · "
+        "[ORCID 0009-0005-6606-7755](https://orcid.org/0009-0005-6606-7755) · "
+        "[Repositório](https://github.com/CTI-IFMT-CBA/iflogomaker) · "
+        "[Pacote LaTeX](https://github.com/CTI-IFMT-CBA/iflogomaker-latex)"
+    )
+    st.caption(
+        "Licença: código [MIT](https://github.com/CTI-IFMT-CBA/iflogomaker/blob/main/LICENSE) · "
+        "pacote LaTeX [LPPL 1.3c](https://github.com/CTI-IFMT-CBA/iflogomaker-latex/blob/main/LICENSE) · "
+        "Open Sans SIL OFL 1.1.  "
+        "Como citar: PONTES, Robert de Amorim. iflogomaker: gerador paramétrico "
+        "da marca Instituto Federal. 2026. DOI: "
+        "[10.5281/zenodo.24867270](https://doi.org/10.5281/zenodo.24867270)."
+    )
+
+
 def main() -> None:
     st.set_page_config(
         page_title="Marca Instituto Federal",
@@ -418,6 +443,8 @@ def main() -> None:
             "- Proibido rotacionar, distorcer, aplicar contorno, sombra ou trocar a fonte.\n"
             "- Reserva de integridade de 1x; assinatura cooperada com 3x."
         )
+
+    _rodape()
 
 
 if __name__ == "__main__":

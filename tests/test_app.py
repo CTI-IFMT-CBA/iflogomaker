@@ -42,6 +42,18 @@ def test_app_preview_e_html():
     assert "INSTITUTO FEDERAL" in html or "<path" in html
 
 
+def test_app_tem_rodape_com_contato_e_licenca():
+    at = _app()
+    texto = "\n".join(m.value for m in at.markdown) + "\n".join(
+        c.value for c in at.caption
+    )
+    assert "ORCID" in texto
+    assert "robert.pontes@ifmt.edu.br" in texto
+    assert "Não é um produto oficial" in texto
+    assert "zenodo.24867270" in texto
+    assert "MIT" in texto and "LPPL" in texto
+
+
 def test_app_muda_para_vertical():
     at = _app()
     at.radio(key="layout").set_value("vertical").run()
